@@ -1,31 +1,52 @@
 ---
 layout: project
 title: Changing Refrigerants ENGRD 2210
-description: Understanding how changing the refrigerant will affect a cooling system. 
+description: Understanding how changing the refrigerant will affect a cooling system.
 technologies:
-  - none
+  - Thermodynamic cycle analysis
+  - Refrigerant property tables
+  - Interpolation
 featured: false   # change to true to always show this project on your home page
-image: /assets/images/radio-machine-cad.jpg
-imagealt: Line-art CAD drawing of a vintage tabletop radio, with four vacuum tubes and a tuning coil mounted above the dial and speaker grilles
 ---
 
-> 📄 **Example page.** Replace all of it with your own project. The Latin text below is
-> filler, here to show what a finished page looks like.
+For this class project, I analyzed what happens when an automobile air-conditioning system is converted from R-134a to R-1234yf. The question was simple: if the system has to provide the same cooling, what else changes?
 
-For a class, we were asked to CAD a complex object. This design was...Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut nec accumsan leo. Pellentesque ornare orci enim, vitae vestibulum nibh rutrum in. Donec pharetra risus nec ipsum fringilla, et mattis tortor auctor. Duis tortor ante, posuere ut odio a, scelerisque interdum purus. Aenean faucibus luctus est, sed bibendum tellus. 
+## The system
 
-Nulla et magna urna. Morbi a ipsum sollicitudin, rhoncus risus volutpat, ultricies nunc. Quisque mollis finibus ante id imperdiet. Quisque vehicula elit sit amet felis facilisis fermentum.
+The system is a vapor-compression refrigeration cycle with four states:
 
-![Shaded rendering of earlier version]({{ "/assets/images/radio-machine.jpg" | relative_url }}){: .inline-image-r style="width: 200px"}
+| Process | Component | What happens |
+|---|---|---|
+| 1 → 2 | Compressor | Work is added and pressure rises |
+| 2 → 3 | Condenser | Heat is rejected |
+| 3 → 4 | Expansion valve | Pressure drops at constant enthalpy |
+| 4 → 1 | Evaporator | Heat is absorbed |
 
-Nulla et magna urna. Morbi a ipsum sollicitudin, rhoncus risus volutpat, ultricies nunc. Quisque mollis finibus ante id imperdiet. Quisque vehicula elit sit amet felis facilisis fermentum.
+Both refrigerants were compared under the same conditions: 6.50 kW of cooling, a 5 °C evaporator, a 50 °C condenser, 75% compressor isentropic efficiency, and no superheat or subcooling. I also assumed steady operation with no pressure losses.
 
-Aenean tincidunt aliquam arcu, in euismod dui dapibus eu. In placerat, mi et ultrices consequat, quam ligula cursus mauris, in semper neque nibh at est. Maecenas hendrerit dignissim porta. Phasellus nec fringilla dolor. Etiam efficitur nisi sit amet velit pharetra feugiat. Etiam ultrices turpis at leo semper, eleifend scelerisque neque malesuada. Aliquam molestie congue rhoncus. Donec blandit neque dolor, nec tristique mi pretium ac. Mauris tincidunt ullamcorper magna, nec pellentesque mi sagittis quis.
+## My approach
 
-I was inspired by this old radio when I made this rendering:
+I used the R-1234yf property tables to find the pressure, enthalpy, entropy and specific volume needed at each state. From these, I calculated mass flow rate, compressor power, coefficient of performance (COP), condenser heat rejection and compressor inlet volume flow. The R-134a values came from the baseline given in the assignment.
 
-![Photo of old radio]({{ "/assets/images/old-radio.jpg" | relative_url }}){: .inline-image-l}
+One detail stood out: an ideal compressor outlet (state 2s) falls inside the saturation dome, while the actual outlet (state 2) is superheated.
 
-Aenean tincidunt aliquam arcu, in euismod dui dapibus eu. In placerat, mi et ultrices consequat, quam ligula cursus mauris, in semper neque nibh at est. Maecenas hendrerit dignissim porta. Phasellus nec fringilla dolor. Etiam efficitur nisi sit amet velit pharetra feugiat. Etiam ultrices turpis at leo semper, eleifend scelerisque neque malesuada. Aliquam molestie congue rhoncus. Donec blandit neque dolor, nec tristique mi pretium ac. Mauris tincidunt ullamcorper magna, nec pellentesque mi sagittis quis.
+## Results
 
-Aenean tincidunt aliquam arcu, in euismod dui dapibus eu. In placerat, mi et ultrices consequat, quam ligula cursus mauris, in semper neque nibh at est. Maecenas hendrerit dignissim porta. Phasellus nec fringilla dolor. Etiam efficitur nisi sit amet velit pharetra feugiat. Etiam ultrices turpis at leo semper, eleifend scelerisque neque malesuada. Aliquam molestie congue rhoncus. Donec blandit neque dolor, nec tristique mi pretium ac. Mauris tincidunt ullamcorper magna, nec pellentesque mi sagittis quis.
+| Quantity | R-134a | R-1234yf | Change |
+|---|---|---|---|
+| Mass flow rate (kg/s) | 0.0503 | 0.0672 | +33.6% |
+| Inlet volume flow (m³/h) | 10.19 | 11.68 | +14.6% |
+| Compressor power (kW) | 1.79 | 1.98 | +10.6% |
+| Cooling COP | 3.63 | 3.29 | −9.6% |
+| Condenser heat rejection (kW) | 8.29 | 8.48 | +2.3% |
+| Pressure ratio | 3.64 | 3.49 | −4.0% |
+
+## What it means
+
+R-1234yf absorbs less heat per kilogram, so more of it has to circulate to provide the same cooling. At the same speed and volumetric efficiency, the compressor would need about 14.6% more displacement. The expansion valve would also need to be checked, since it has to pass more refrigerant.
+
+The takeaway is that matching the cooling capacity does not mean the original hardware will still be the right fit.
+
+## Limitations
+
+This is a simplified comparison. A real system has pressure losses, superheat, subcooling, variable compressor speed and heat exchangers that affect the operating temperatures.
